@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data and Analysis | Sports Participation and Sleep</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="header-inner">
+<h1>Sports Participation and Sleep</h1>
+<p>CS 111 · Project 03 · Survey Data Presentation</p>
+</div></header>
+<nav aria-label="Main navigation"><div class="nav-inner">
+<a href="index.html">Home</a><a href="analysis.html">Data &amp; Analysis</a>
+<a href="charts.html">Charts</a><a href="results.html">Results &amp; Conclusions</a>
+</div></nav>
+<main>
+
+<section class="card">
+<h2>Data Collection</h2>
+<p>The dataset contains 25 survey responses. Each row represents one respondent. The recorded variables include average sleep hours per night, sports participation, sport type, daily hours spent on sports, perceived sleep impact, practice end time, and the number of middle-of-the-night wake-ups.</p>
+<p>The supplied dataset does not specify the survey distribution method or the demographic characteristics of respondents, so those details are not assumed here.</p>
+</section>
+<section class="card">
+<h2>How the Data Were Summarized</h2>
+<p>The responses were organized by variable and summarized with frequency counts and averages, calculations that can be reproduced in Excel using COUNTIF and AVERAGE. Categorical responses were counted to show how many people selected each option. Numerical responses were averaged to describe typical reported sleep, daily sports hours, and overnight wake-ups.</p>
+<div class="grid">
+<div class="stat"><strong>6.42 hrs</strong><span>Mean sleep per night</span></div>
+<div class="stat"><strong>2.18 hrs</strong><span>Mean daily sports work for all respondents (including zero hours for nonparticipants)</span></div>
+<div class="stat"><strong>1.36</strong><span>Mean middle-of-night wake-ups</span></div>
+</div>
+</section>
+<section class="card">
+<h2>Public-Use Data</h2>
+<p>Download the CSV file to view the cleaned dataset. It contains generic respondent IDs and survey answers only; no names or email addresses were included in the supplied table.</p>
+<a class="download" href="data.csv" download>Download public-use data (CSV)</a>
+<p class="note">Review the data before sharing it further, especially any free-text responses. This dataset uses fixed-choice response categories.</p>
+</section>
+
+</main>
+<footer><p>CS 111 – Introduction to Computer Science | Project 03</p></footer>
+</body>
+</html>

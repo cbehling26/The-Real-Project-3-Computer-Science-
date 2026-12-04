@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charts | Sports Participation and Sleep</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="header-inner">
+<h1>Sports Participation and Sleep</h1>
+<p>CS 111 · Project 03 · Survey Data Presentation</p>
+</div></header>
+<nav aria-label="Main navigation"><div class="nav-inner">
+<a href="index.html">Home</a><a href="analysis.html">Data &amp; Analysis</a>
+<a href="charts.html">Charts</a><a href="results.html">Results &amp; Conclusions</a>
+</div></nav>
+<main>
+
+<section class="card">
+<h2>Survey Charts</h2>
+<p>These charts use counts and averages calculated from the 25 responses in the public-use CSV file.</p>
+</section>
+<section class="card">
+<h3>1. Sports Participation</h3>
+<p>Most respondents reported participating in a sport.</p>
+<div class="chart-wrap"><canvas id="participationChart" role="img" aria-label="Doughnut chart showing 22 yes and 3 no responses for sports participation"></canvas></div>
+</section>
+<section class="card">
+<h3>2. Reported Sleep Impact</h3>
+<p>The most common response was that sports made it harder to fall asleep at night.</p>
+<div class="chart-wrap"><canvas id="impactChart" role="img" aria-label="Bar chart of reported sleep impact response counts"></canvas></div>
+</section>
+<section class="card">
+<h3>3. Average Sleep by Sport</h3>
+<p>This chart includes respondents who identified a sport. Categories with one respondent should be interpreted cautiously.</p>
+<div class="chart-wrap"><canvas id="sleepSportChart" role="img" aria-label="Bar chart showing average sleep hours by sport"></canvas></div>
+</section>
+<p class="note">Charts are created with Chart.js. Values are entered directly in the page's JavaScript, as required by the project instructions.</p>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const chartFont = { family: "Arial, Helvetica, sans-serif" };
+
+new Chart(document.getElementById("participationChart"), {
+  type: "doughnut",
+  data: {
+    labels: ["Yes", "No", "Maybe"],
+    datasets: [{ data: [22, 3, 7], backgroundColor: ["#2457a6", "#9db6d7"], borderWidth: 1 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: "bottom", labels: { font: chartFont } },
+      title: { display: true, text: "Sports Participation (25 Respondents)", font: { ...chartFont, size: 16 } }
+    }
+  }
+});
+
+new Chart(document.getElementById("impactChart"), {
+  type: "bar",
+  data: {
+    labels: [
+      "Harder to fall asleep",
+      "No signs of impact",
+      "Changes depending on practice",
+      "Helps me sleep easier"
+    ],
+    datasets: [{
+      label: "Number of responses",
+      data: [8, 7, 6, 4],
+      backgroundColor: ["#2457a6", "#6388bd", "#8da9cf", "#b5c8e1"],
+      borderColor: "#203b5d", borderWidth: 1
+    }]
+  },
+  options: {
+    indexAxis: "y", responsive: true, maintainAspectRatio: false,
+    scales: { x: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: "Number of respondents" } } },
+    plugins: {
+      legend: { display: false },
+      title: { display: true, text: "Perceived Effect of Sports on Sleep", font: { ...chartFont, size: 16 } }
+    }
+  }
+});
+
+new Chart(document.getElementById("sleepSportChart"), {
+  type: "bar",
+  data: {
+    labels: ["Baseball", "Basketball", "Soccer", "Tennis", "Track", "Volleyball", "Other"],
+    datasets: [{
+      label: "Average sleep (hours/night)",
+      data: [6.25, 6.125, 6.5, 7.0, 6.0, 6.7, 6.0],
+      backgroundColor: "#6388bd", borderColor: "#203b5d", borderWidth: 1
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      y: { beginAtZero: false, min: 5, max: 8, title: { display: true, text: "Hours of sleep per night" } },
+      x: { title: { display: true, text: "Sport" } }
+    },
+    plugins: {
+      legend: { position: "bottom" },
+      title: { display: true, text: "Average Sleep by Sport", font: { ...chartFont, size: 16 } }
+    }
+  }
+});
+</script>
+
+</main>
+<footer><p>CS 111 – Introduction to Computer Science | Project 03</p></footer>
+</body>
+</html>
